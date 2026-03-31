@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Driver": {
+      "title": "Driver",
+      "description": "Information about a hardware driver for the Acer Aspire 3 A315-42G.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the driver (e.g., 'chipset')." },
+        "name": { "type": "string", "description": "Full name of the driver." },
+        "category": { "type": "string", "description": "Hardware category (e.g., 'Chipset', 'Audio')." },
+        "version": { "type": "string", "description": "Current version of the driver." },
+        "size": { "type": "string", "description": "File size of the driver package." },
+        "date": { "type": "string", "description": "Release date of the driver." },
+        "downloadUrl": { "type": "string", "description": "Direct link to download the driver." },
+        "lastChecked": { "type": "string", "format": "date-time", "description": "When the driver was last checked for updates." }
+      },
+      "required": ["id", "name", "category", "version", "size", "date"]
+    }
+  },
+  "firestore": {
+    "/drivers/{driverId}": {
+      "schema": "Driver",
+      "description": "Collection of available drivers for the laptop."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "tmd.ooo.ferrum@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    // Drivers collection
+    match /drivers/{driverId} {
+      // Anyone authenticated can read drivers
+      allow read: if isAuthenticated();
+      
+      // Only admins can update the driver database
+      allow write: if isAdmin();
+    }
+  }
+}
